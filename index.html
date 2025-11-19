@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hackaloics → AI Student Assistant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="logo glow">Hackaloics</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#library">Library</a>
+      <a href="#chatbot">AI Chat</a>
+      <a href="#planner">Planner</a>
+      <a href="admin.html" id="adminLink" class="hidden">Admin</a>
+      <span id="userEmail" class="user-email"></span>
+      <button id="logoutBtn" class="btn-logout hidden">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1><span class="gradient-text">Hackaloics</span></h1>
+      <p class="tagline">Your Personal AI Study Buddy • Powered by GPT-4o</p>
+      <p>PDF Summary • Doubt Solver • Voice Assistant • Shared Notes</p>
+    </div>
+  </section>
+
+  <!-- Shared Notes Library (From Admin) -->
+  <section class="library" id="library">
+    <h2>Shared Study Material by Admin</h2>
+    <div id="notesList" class="notes-grid"></div>
+  </section>
+
+  <!-- Upload + Ask Section -->
+  <section class="tools">
+    <div class="upload-card glass">
+      <h2>Upload or Paste</h2>
+      <input type="file" id="fileInput" accept=".pdf,.txt"/>
+      <input type="url" id="urlInput" placeholder="YouTube / PDF Link"/>
+      <button id="summarizeBtn" class="btn-primary glow-btn">Generate Summary</button>
+    </div>
+
+    <div class="chat-card glass">
+      <h2>AI Doubt Solver</h2>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input">
+        <input type="text" id="userQuestion" placeholder="Ask anything..."/>
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Planner -->
+  <section class="planner glass" id="planner">
+    <h2>AI Study Planner</h2>
+    <textarea id="timetableInput" placeholder="e.g. Physics Exam: 25 Nov, Math: 28 Nov..."></textarea>
+    <button id="generatePlan" class="btn-primary">Generate Plan</button>
+    <div id="planOutput"></div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq glass">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item" onclick="this.classList.toggle('active')">
+      <div class="question">What is Quantum Tunneling?</div>
+      <div class="answer">A quantum particle can pass through a barrier even if it doesn't have enough energy — like walking through a wall!</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('active')">
+      <div class="question">Explain Integration by Parts</div>
+      <div class="answer">Formula: ∫u dv = uv − ∫v du. Choose u = something that simplifies when differentiated.</div>
+    </div>
+  </section>
+
+  <!-- Voice Assistant -->
+  <div class="voice-btn" id="voiceBtn">
+    <img src="assets/voice.gif" alt="Voice"/>
+    <div class="pulse-ring"></div>
+    <span class="listening hidden">Listening...</span>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="loading hidden">
+    <div class="ai-loader"></div>
+    <p>Hackaloics is thinking...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+  
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/voice.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

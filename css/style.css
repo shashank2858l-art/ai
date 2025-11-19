@@ -1,0 +1,23 @@
+/* Basic starter styles for hackaloics */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  line-height: 1.5;
+  background: #f7f7fb;
+}
+
+header { margin-bottom: 1rem; }
+header h1 { margin: 0 0 0.25rem 0; }
+nav a { text-decoration: none; color: #0b68ff; margin-right: .5rem; }
+
+main { background: white; padding: 1.25rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+
+.login { max-width: 360px; margin: 2rem auto; }
+label { display: block; margin-bottom: .5rem; }
+input { width: 100%; padding: .5rem; margin-top: .25rem; box-sizing: border-box; }
+button { padding: .5rem 1rem; margin-top: .5rem; }
